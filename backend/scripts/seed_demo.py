@@ -10,7 +10,7 @@ from src.constants.workflow import Role
 from src.models.account import Account
 from src.models.dataset import Dataset
 from src.services.datasets import save_in
-from src.utils.csv_data import parse_csv, render_csv
+from src.utils.csv_data import integer_columns, parse_csv, render_csv
 from src.utils.passwords import hash_password
 
 PASSWORD = "Yangfan-demo-2026"
@@ -18,7 +18,9 @@ PASSWORD = "Yangfan-demo-2026"
 
 def seed():
     columns = PROFILE["columns"]
-    rows = parse_csv(render_csv(demo_rows(), [column["key"] for column in columns]), columns)
+    rows = parse_csv(render_csv(demo_rows(), [column["key"] for column in columns],
+                                integer_keys=integer_columns(columns)),
+                     columns, PROFILE.get("unit_rule"))
     with Session.begin() as db:
         for role in Role:
             email = f"{role.value}@demo.local"

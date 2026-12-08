@@ -21,5 +21,5 @@ def demo_rows():
                 spill, reels = rng.uniform(.03,.6),rng.randint(1,7)
                 usable = max(0, min(clear, .98*clear-.90*overlap-9*spill+.4*reels+rng.gauss(0,1.9)))
             rows.append(dict(sample_id=f"HB-{tag}{idx+1:02d}",split=split,band=BANDS[idx%3],raw=raw,
-                             clear=clear,overlap=overlap,spill=spill,reels=reels,usable=usable))
+                             clear=clear,overlap=overlap,spill=spill,reels=reels,usable=usable,unit="分钟"))
     return rows

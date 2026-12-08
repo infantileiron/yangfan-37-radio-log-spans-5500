@@ -98,7 +98,8 @@
       "type": "number",
       "min": 1,
       "max": 12,
-      "optional": false
+      "optional": false,
+      "integer": true
     },
     {
       "key": "usable",
@@ -107,6 +108,16 @@
       "min": 0,
       "max": 180,
       "optional": true
+    },
+    {
+      "key": "unit",
+      "label": "记录单位",
+      "type": "text",
+      "choices": [
+        "分钟",
+        "秒"
+      ],
+      "optional": false
     }
   ],
   "parameter": {
@@ -174,5 +185,18 @@
         "max": 65
       }
     ]
+  },
+  "unit_rule": {
+    "key": "unit",
+    "fields": [
+      "raw",
+      "clear",
+      "overlap",
+      "usable"
+    ],
+    "factors": {
+      "分钟": 1,
+      "秒": 60
+    }
   }
 }
